@@ -46,21 +46,39 @@ header{
 }
 .user .bubble{background:#2455a5}
 .assistant .bubble{background:#202e42}
-#form{display:flex;gap:9px;padding:15px;border-top:1px solid #29364b}
+
+#form{
+ display:flex;gap:9px;padding:15px;
+ border-top:1px solid #29364b;align-items:center
+}
 #question{
  flex:1;min-width:0;background:#202e42;color:white;
  border:1px solid #43536b;border-radius:12px;
  padding:14px;font-size:16px;outline:none
 }
-#send,#mic{background:#2563eb;color:white;font-size:16px}
-#mic{background:#334155}
+#send{background:#2563eb;color:white;font-size:18px}
+
+/* Picture-style microphone button */
+#mic{
+ background:white;color:#000;
+ border-radius:50%;width:48px;height:48px;
+ min-width:48px;padding:9px;
+ display:flex;align-items:center;justify-content:center;
+}
+#mic svg{width:29px;height:29px}
+#mic.listening{background:#ffdddd;color:#d00000}
+
 .small{text-align:center;color:#8494aa;font-size:11px;padding:0 10px 10px}
+
 @media(max-width:650px){
  .sidebar{width:125px;padding:8px}
  .logo{font-size:17px}
  .chat-item{font-size:12px;padding:8px}
  .deleteall{font-size:10px;padding:8px 3px}
  #messages{padding:12px}
+ #form{padding:9px;gap:6px}
+ #question{font-size:14px;padding:12px}
+ #mic{width:44px;height:44px;min-width:44px}
 }
 </style>
 </head>
@@ -76,6 +94,7 @@ header{
 
 <main class="main">
  <header>FINDORA AI</header>
+
  <div id="messages">
   <div class="welcome">
    <h2>Welcome to FINDORA AI</h2>
@@ -84,29 +103,40 @@ header{
  </div>
 
  <form id="form">
-  <button type="button" id="mic" onclick="voiceInput()">🎤</button>
+  <button type="button" id="mic" onclick="voiceInput()" aria-label="Microphone">
+   <svg viewBox="0 0 24 24" fill="none"
+        stroke="currentColor" stroke-width="2"
+        stroke-linecap="round" stroke-linejoin="round">
+    <rect x="9" y="2" width="6" height="12" rx="3"/>
+    <path d="M5 10a7 7 0 0 0 14 0"/>
+    <path d="M12 17v5"/>
+   </svg>
+  </button>
+
   <input id="question" placeholder="Ask FINDORA anything..." autocomplete="off">
   <button id="send" type="submit">➤</button>
  </form>
- <div class="small">FINDORA AI • AI answers require an internet connection</div>
+
+ <div class="small">FINDORA AI • Internet connection required</div>
 </main>
 
 <script>
-const STORAGE_KEY = "findora_chats_v1";
+const STORAGE_KEY="findora_chats_v1";
 
-let chats = [];
-let activeId = null;
-let busy = false;
+let chats=[];
+let activeId=null;
+let busy=false;
 
-const messagesBox = document.getElementById("messages");
-const historyBox = document.getElementById("history");
-const input = document.getElementById("question");
-const sendButton = document.getElementById("send");
+const messagesBox=document.getElementById("messages");
+const historyBox=document.getElementById("history");
+const input=document.getElementById("question");
+const sendButton=document.getElementById("send");
+const micButton=document.getElementById("mic");
 
 function loadChats(){
  try{
-  chats = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
-  if(!Array.isArray(chats)) chats=[];
+  chats=JSON.parse(localStorage.getItem(STORAGE_KEY))||[];
+  if(!Array.isArray(chats))chats=[];
  }catch(e){chats=[]}
 }
 
@@ -122,6 +152,10 @@ function makeId(){
  return Date.now().toString(36)+Math.random().toString(36).slice(2);
 }
 
+function currentChat(){
+ return chats.find(c=>c.id===activeId);
+}
+
 function newChat(){
  const chat={
   id:makeId(),
@@ -135,20 +169,17 @@ function newChat(){
  input.focus();
 }
 
-function currentChat(){
- return chats.find(c=>c.id===activeId);
-}
-
 function renderHistory(){
  historyBox.innerHTML="";
+
  chats.forEach(chat=>{
   const item=document.createElement("div");
   item.className="chat-item"+(chat.id===activeId?" active":"");
 
   const title=document.createElement("span");
   title.textContent=chat.title;
-
   title.onclick=()=>{
+   if(busy)return;
    activeId=chat.id;
    renderAll();
   };
@@ -157,7 +188,7 @@ function renderHistory(){
   del.className="delete";
   del.textContent="×";
   del.title="Delete this chat";
-  del.onclick=(e)=>{
+  del.onclick=e=>{
    e.stopPropagation();
    deleteChat(chat.id);
   };
@@ -171,9 +202,9 @@ function renderMessages(){
  messagesBox.innerHTML="";
  const chat=currentChat();
 
- if(!chat || chat.messages.length===0){
+ if(!chat||chat.messages.length===0){
   messagesBox.innerHTML=
-  '<div class="welcome"><h2>Welcome to FINDORA AI</h2><p>Ask anything. Let\\'s find your answer.</p></div>';
+   '<div class="welcome"><h2>Welcome to FINDORA AI</h2><p>Ask anything. Let\\'s find your answer.</p></div>';
   return;
  }
 
@@ -198,6 +229,11 @@ function renderAll(){
 }
 
 function deleteChat(id){
+ if(busy){
+  alert("Please wait for the answer to finish.");
+  return;
+ }
+
  if(!confirm("Delete this chat permanently?"))return;
 
  chats=chats.filter(c=>c.id!==id);
@@ -211,12 +247,17 @@ function deleteChat(id){
 }
 
 function deleteAll(){
+ if(busy){
+  alert("Please wait for the answer to finish.");
+  return;
+ }
+
  if(chats.length===0){
   alert("There are no chats to delete.");
   return;
  }
 
- if(!confirm("Are you sure? This will permanently delete ALL chats."))return;
+ if(!confirm("Delete ALL chats permanently?"))return;
 
  chats=[];
  activeId=null;
@@ -228,18 +269,23 @@ function makeTitle(text){
  return text.length>28?text.slice(0,28)+"...":text;
 }
 
+function addMessage(chat,role,content){
+ chat.messages.push({role,content});
+ saveChats();
+ renderAll();
+}
+
 async function askAI(chat){
  if(!navigator.onLine){
   addMessage(chat,"assistant","Internet connection is not available.");
   return;
  }
 
- if(typeof puter==="undefined"){
-  addMessage(chat,"assistant","AI service could not load. Please refresh the page.");
-  return;
- }
-
  try{
+  if(typeof puter==="undefined"){
+   throw new Error("AI service did not load.");
+  }
+
   const conversation=[
    {
     role:"system",
@@ -253,36 +299,30 @@ async function askAI(chat){
 
   const response=await puter.ai.chat(conversation,{
    model:"gpt-6-luna",
-   max_tokens:2048
+   normalize:true
   });
 
-  let answer=response?.message?.content;
+  const answer=response?.message?.content;
 
-  if(typeof answer!=="string"){
-   answer="Sorry, I could not generate a text answer. Please try again.";
+  if(typeof answer!=="string"||!answer.trim()){
+   throw new Error("No text answer received.");
   }
 
   addMessage(chat,"assistant",answer);
 
  }catch(error){
-  addMessage(chat,"assistant",
-   "Sorry, AI could not answer right now. Please check your internet or AI service sign-in and try again."
-  );
   console.error(error);
+  addMessage(chat,"assistant",
+   "Sorry, FINDORA could not answer right now. Please check your internet connection or AI service sign-in and try again."
+  );
  }
 }
 
-function addMessage(chat,role,content){
- chat.messages.push({role,content});
- saveChats();
- renderAll();
-}
-
-document.getElementById("form").addEventListener("submit",async function(e){
+document.getElementById("form").addEventListener("submit",async e=>{
  e.preventDefault();
 
  const question=input.value.trim();
- if(!question || busy)return;
+ if(!question||busy)return;
 
  if(!activeId)newChat();
 
@@ -306,12 +346,13 @@ document.getElementById("form").addEventListener("submit",async function(e){
   busy=false;
   sendButton.disabled=false;
   sendButton.textContent="➤";
+  renderAll();
  }
 });
 
 function voiceInput(){
  const SpeechRecognition=
- window.SpeechRecognition||window.webkitSpeechRecognition;
+  window.SpeechRecognition||window.webkitSpeechRecognition;
 
  if(!SpeechRecognition){
   alert("Voice typing is not supported in this browser.");
@@ -328,13 +369,19 @@ function voiceInput(){
  recognition.maxAlternatives=1;
  recognition.interimResults=false;
 
- recognition.onresult=function(event){
-  input.value=event.results[0][0].transcript;
+ micButton.classList.add("listening");
+
+ recognition.onresult=e=>{
+  input.value=e.results[0][0].transcript;
   input.focus();
  };
 
- recognition.onerror=function(){
+ recognition.onerror=()=>{
   alert("Voice not recognized. Please try again.");
+ };
+
+ recognition.onend=()=>{
+  micButton.classList.remove("listening");
  };
 
  recognition.start();
@@ -348,5 +395,6 @@ if(chats.length){
 
 renderAll();
 </script>
+
 </body>
 </html>
