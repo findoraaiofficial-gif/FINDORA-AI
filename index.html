@@ -1,6 +1,6 @@
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="hi">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -10,35 +10,51 @@
 <style>
 *{box-sizing:border-box}
 body{
- margin:0;font-family:Arial,sans-serif;
- background:#101827;color:white;height:100vh;
- display:flex;overflow:hidden
+ margin:0;background:#101827;color:white;
+ font-family:Arial,sans-serif;
+ height:100vh;height:100dvh;
+ display:flex;overflow:hidden;
 }
 .sidebar{
- width:260px;background:#080f1c;padding:15px;
- display:flex;flex-direction:column;flex-shrink:0
+ width:245px;flex-shrink:0;background:#080f1c;
+ padding:13px;display:flex;flex-direction:column;
 }
-.logo{font-size:25px;font-weight:bold;color:#64b5ff;margin:10px 0 25px}
-button{cursor:pointer;border:0;border-radius:9px;padding:12px}
-.newchat{background:#2563eb;color:white;font-size:15px}
-.history{overflow-y:auto;flex:1;margin-top:15px}
+.logo{font-size:24px;font-weight:bold;color:#60a5fa;margin:12px 0 22px}
+button{cursor:pointer;border:0;border-radius:10px}
+.newchat{background:#2563eb;color:white;padding:13px;font-size:15px}
+.history{overflow-y:auto;flex:1;margin-top:12px}
 .chat-item{
- padding:12px;margin-bottom:6px;background:#172438;
- border-radius:8px;cursor:pointer;display:flex;
- justify-content:space-between;gap:5px
+ display:flex;align-items:center;justify-content:space-between;
+ gap:5px;background:#172438;margin-bottom:7px;
+ padding:10px;border-radius:8px;font-size:13px
 }
 .chat-item.active{background:#29466e}
-.chat-item span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.delete{background:transparent;color:#ff7777;padding:3px 7px}
-.deleteall{background:#391b27;color:#ffaaaa;margin-top:10px}
-.main{flex:1;display:flex;flex-direction:column;min-width:0}
+.chat-item span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;flex:1}
+.delete{background:transparent;color:#ff7777;font-size:18px}
+.deleteall{background:#391b27;color:#ffaaaa;padding:11px;margin-top:8px}
+
+.main{flex:1;min-width:0;display:flex;flex-direction:column;min-height:0}
 header{
- padding:17px;border-bottom:1px solid #29364b;
- font-size:20px;font-weight:bold
+ height:55px;flex-shrink:0;padding:17px;
+ border-bottom:1px solid #29364b;font-weight:bold
 }
-#messages{flex:1;overflow-y:auto;padding:20px}
-.welcome{text-align:center;margin-top:18vh;color:#aabbd2}
-.message{margin:15px 0;display:flex}
+#messages{flex:1;overflow-y:auto;padding:20px;min-height:0}
+.home{max-width:650px;margin:45px auto 25px;text-align:center}
+.home h1{font-size:29px;margin-bottom:8px}
+.home p{color:#aabbd2}
+.options{
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:12px;margin-top:28px
+}
+.option{
+ background:#202e42;color:white;text-align:left;
+ border:1px solid #34445b;border-radius:13px;
+ padding:17px 12px;font-size:15px;min-height:90px
+}
+.option:active{background:#29466e}
+.option b{display:block;margin-top:9px}
+.option small{color:#aabbd2}
+.message{display:flex;margin:15px 0}
 .message.user{justify-content:flex-end}
 .bubble{
  max-width:85%;padding:13px 16px;border-radius:14px;
@@ -48,37 +64,42 @@ header{
 .assistant .bubble{background:#202e42}
 
 #form{
- display:flex;gap:9px;padding:15px;
- border-top:1px solid #29364b;align-items:center
+ display:flex;align-items:center;gap:9px;
+ padding:12px;border-top:1px solid #29364b;
+ background:#101827;flex-shrink:0;
 }
 #question{
  flex:1;min-width:0;background:#202e42;color:white;
- border:1px solid #43536b;border-radius:12px;
- padding:14px;font-size:16px;outline:none
+ border:1px solid #43536b;border-radius:25px;
+ padding:14px;font-size:15px;outline:none
 }
-#send{background:#2563eb;color:white;font-size:18px}
-
-/* Picture-style microphone button */
+#send{background:#2563eb;color:white;font-size:20px;width:46px;height:46px}
 #mic{
- background:white;color:#000;
- border-radius:50%;width:48px;height:48px;
- min-width:48px;padding:9px;
- display:flex;align-items:center;justify-content:center;
+ background:white;color:black;border-radius:50%;
+ width:46px;height:46px;min-width:46px;
+ display:flex;align-items:center;justify-content:center;padding:8px
 }
 #mic svg{width:29px;height:29px}
-#mic.listening{background:#ffdddd;color:#d00000}
-
-.small{text-align:center;color:#8494aa;font-size:11px;padding:0 10px 10px}
+#mic.listening{background:#ffdada;color:#c00}
+.small{text-align:center;color:#8494aa;font-size:10px;padding:0 5px 7px;flex-shrink:0}
 
 @media(max-width:650px){
- .sidebar{width:125px;padding:8px}
- .logo{font-size:17px}
- .chat-item{font-size:12px;padding:8px}
- .deleteall{font-size:10px;padding:8px 3px}
- #messages{padding:12px}
- #form{padding:9px;gap:6px}
- #question{font-size:14px;padding:12px}
- #mic{width:44px;height:44px;min-width:44px}
+ .sidebar{width:112px;padding:8px}
+ .logo{font-size:17px;margin:10px 0 15px}
+ .newchat{font-size:11px;padding:10px 3px}
+ .chat-item{font-size:10px;padding:7px}
+ .deleteall{font-size:9px;padding:8px 2px}
+ #messages{padding:10px}
+ .home{margin:35px auto 20px}
+ .home h1{font-size:22px}
+ .home p{font-size:12px}
+ .options{gap:8px;margin-top:20px}
+ .option{font-size:12px;padding:12px 8px;min-height:78px}
+ .option b{font-size:12px}
+ #form{gap:5px;padding:8px}
+ #question{font-size:13px;padding:12px}
+ #mic{width:40px;height:40px;min-width:40px}
+ #send{width:40px;height:40px}
 }
 </style>
 </head>
@@ -95,34 +116,27 @@ header{
 <main class="main">
  <header>FINDORA AI</header>
 
- <div id="messages">
-  <div class="welcome">
-   <h2>Welcome to FINDORA AI</h2>
-   <p>Ask anything. Let's find your answer.</p>
-  </div>
- </div>
+ <div id="messages"></div>
 
  <form id="form">
   <button type="button" id="mic" onclick="voiceInput()" aria-label="Microphone">
    <svg viewBox="0 0 24 24" fill="none"
-        stroke="currentColor" stroke-width="2"
-        stroke-linecap="round" stroke-linejoin="round">
+    stroke="currentColor" stroke-width="2"
+    stroke-linecap="round" stroke-linejoin="round">
     <rect x="9" y="2" width="6" height="12" rx="3"/>
     <path d="M5 10a7 7 0 0 0 14 0"/>
     <path d="M12 17v5"/>
    </svg>
   </button>
 
-  <input id="question" placeholder="Ask FINDORA anything..." autocomplete="off">
+  <input id="question" placeholder="अपना सवाल यहाँ लिखें..." autocomplete="off">
   <button id="send" type="submit">➤</button>
  </form>
-
  <div class="small">FINDORA AI • Internet connection required</div>
 </main>
 
 <script>
 const STORAGE_KEY="findora_chats_v1";
-
 let chats=[];
 let activeId=null;
 let busy=false;
@@ -132,6 +146,15 @@ const historyBox=document.getElementById("history");
 const input=document.getElementById("question");
 const sendButton=document.getElementById("send");
 const micButton=document.getElementById("mic");
+
+const topics=[
+ ["📚","पढ़ाई और शिक्षा","NCERT, स्कूल, परीक्षा"],
+ ["💻","टेक्नोलॉजी","कंप्यूटर, मोबाइल, AI"],
+ ["💰","कमाई और बिजनेस","बिजनेस और ऑनलाइन कमाई"],
+ ["🔬","विज्ञान","विज्ञान और खोज"],
+ ["🌍","सामान्य ज्ञान","दुनिया और इतिहास"],
+ ["✍️","लिखना और बनाना","कहानी, लेख और आइडिया"]
+];
 
 function loadChats(){
  try{
@@ -157,21 +180,14 @@ function currentChat(){
 }
 
 function newChat(){
- const chat={
-  id:makeId(),
-  title:"New Chat",
-  messages:[]
- };
- chats.unshift(chat);
- activeId=chat.id;
- saveChats();
+ if(busy)return;
+ activeId=null;
  renderAll();
  input.focus();
 }
 
 function renderHistory(){
  historyBox.innerHTML="";
-
  chats.forEach(chat=>{
   const item=document.createElement("div");
   item.className="chat-item"+(chat.id===activeId?" active":"");
@@ -187,7 +203,6 @@ function renderHistory(){
   const del=document.createElement("button");
   del.className="delete";
   del.textContent="×";
-  del.title="Delete this chat";
   del.onclick=e=>{
    e.stopPropagation();
    deleteChat(chat.id);
@@ -198,13 +213,50 @@ function renderHistory(){
  });
 }
 
+function showHome(){
+ messagesBox.innerHTML="";
+
+ const home=document.createElement("div");
+ home.className="home";
+
+ const heading=document.createElement("h1");
+ heading.textContent="आज आप क्या जानना चाहते हैं?";
+
+ const subtitle=document.createElement("p");
+ subtitle.textContent="अपना विषय चुनें या खुद सवाल पूछें।";
+
+ const grid=document.createElement("div");
+ grid.className="options";
+
+ topics.forEach(topic=>{
+  const button=document.createElement("button");
+  button.className="option";
+
+  const emoji=document.createElement("span");
+  emoji.textContent=topic[0];
+
+  const name=document.createElement("b");
+  name.textContent=topic[1];
+
+  const detail=document.createElement("small");
+  detail.textContent=topic[2];
+
+  button.append(emoji,name,detail);
+  button.onclick=()=>startTopic(topic[1]);
+
+  grid.appendChild(button);
+ });
+
+ home.append(heading,subtitle,grid);
+ messagesBox.appendChild(home);
+}
+
 function renderMessages(){
  messagesBox.innerHTML="";
  const chat=currentChat();
 
  if(!chat||chat.messages.length===0){
-  messagesBox.innerHTML=
-   '<div class="welcome"><h2>Welcome to FINDORA AI</h2><p>Ask anything. Let\\'s find your answer.</p></div>';
+  showHome();
   return;
  }
 
@@ -229,29 +281,18 @@ function renderAll(){
 }
 
 function deleteChat(id){
- if(busy){
-  alert("Please wait for the answer to finish.");
-  return;
- }
-
+ if(busy)return;
  if(!confirm("Delete this chat permanently?"))return;
 
  chats=chats.filter(c=>c.id!==id);
-
- if(activeId===id){
-  activeId=chats.length?chats[0].id:null;
- }
+ if(activeId===id)activeId=null;
 
  saveChats();
  renderAll();
 }
 
 function deleteAll(){
- if(busy){
-  alert("Please wait for the answer to finish.");
-  return;
- }
-
+ if(busy)return;
  if(chats.length===0){
   alert("There are no chats to delete.");
   return;
@@ -273,6 +314,11 @@ function addMessage(chat,role,content){
  chat.messages.push({role,content});
  saveChats();
  renderAll();
+}
+
+function startTopic(topic){
+ input.value="मुझे "+topic+" के बारे में जानकारी दीजिए।";
+ sendQuestion();
 }
 
 async function askAI(chat){
@@ -297,11 +343,7 @@ async function askAI(chat){
    }))
   ];
 
-  const response=await puter.ai.chat(conversation,{
-   model:"gpt-6-luna",
-   normalize:true
-  });
-
+  const response=await puter.ai.chat(conversation);
   const answer=response?.message?.content;
 
   if(typeof answer!=="string"||!answer.trim()){
@@ -313,23 +355,26 @@ async function askAI(chat){
  }catch(error){
   console.error(error);
   addMessage(chat,"assistant",
-   "Sorry, FINDORA could not answer right now. Please check your internet connection or AI service sign-in and try again."
+   "FINDORA अभी जवाब नहीं दे पाया। इंटरनेट या AI सेवा की उपलब्धता जाँचकर दोबारा कोशिश करें।"
   );
  }
 }
 
-document.getElementById("form").addEventListener("submit",async e=>{
- e.preventDefault();
-
+async function sendQuestion(){
  const question=input.value.trim();
  if(!question||busy)return;
 
- if(!activeId)newChat();
+ let chat=currentChat();
 
- const chat=currentChat();
- if(!chat)return;
-
- if(chat.messages.length===0){
+ if(!chat){
+  chat={
+   id:makeId(),
+   title:makeTitle(question),
+   messages:[]
+  };
+  chats.unshift(chat);
+  activeId=chat.id;
+ }else if(chat.messages.length===0){
   chat.title=makeTitle(question);
  }
 
@@ -348,11 +393,16 @@ document.getElementById("form").addEventListener("submit",async e=>{
   sendButton.textContent="➤";
   renderAll();
  }
+}
+
+document.getElementById("form").addEventListener("submit",e=>{
+ e.preventDefault();
+ sendQuestion();
 });
 
 function voiceInput(){
  const SpeechRecognition=
-  window.SpeechRecognition||window.webkitSpeechRecognition;
+ window.SpeechRecognition||window.webkitSpeechRecognition;
 
  if(!SpeechRecognition){
   alert("Voice typing is not supported in this browser.");
@@ -388,13 +438,8 @@ function voiceInput(){
 }
 
 loadChats();
-
-if(chats.length){
- activeId=chats[0].id;
-}
-
+activeId=null;
 renderAll();
 </script>
-
 </body>
 </html>
