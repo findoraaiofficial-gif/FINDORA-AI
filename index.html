@@ -4,373 +4,349 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#080d1c">
-
-<title>FINDORA AI - Intelligent Search</title>
-
+<title>FINDORA AI</title>
 <script src="https://js.puter.com/v2/"></script>
 
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-
+*{box-sizing:border-box}
 body{
-  font-family:Arial,sans-serif;
-  background:#080d1c;
-  color:white;
-  min-height:100vh;
+ margin:0;font-family:Arial,sans-serif;
+ background:#101827;color:white;height:100vh;
+ display:flex;overflow:hidden
 }
-
+.sidebar{
+ width:260px;background:#080f1c;padding:15px;
+ display:flex;flex-direction:column;flex-shrink:0
+}
+.logo{font-size:25px;font-weight:bold;color:#64b5ff;margin:10px 0 25px}
+button{cursor:pointer;border:0;border-radius:9px;padding:12px}
+.newchat{background:#2563eb;color:white;font-size:15px}
+.history{overflow-y:auto;flex:1;margin-top:15px}
+.chat-item{
+ padding:12px;margin-bottom:6px;background:#172438;
+ border-radius:8px;cursor:pointer;display:flex;
+ justify-content:space-between;gap:5px
+}
+.chat-item.active{background:#29466e}
+.chat-item span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.delete{background:transparent;color:#ff7777;padding:3px 7px}
+.deleteall{background:#391b27;color:#ffaaaa;margin-top:10px}
+.main{flex:1;display:flex;flex-direction:column;min-width:0}
 header{
-  height:70px;
-  padding:0 6%;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  border-bottom:1px solid #26334b;
+ padding:17px;border-bottom:1px solid #29364b;
+ font-size:20px;font-weight:bold
 }
-
-.logo{
-  font-size:25px;
-  font-weight:bold;
-  color:#60a5fa;
+#messages{flex:1;overflow-y:auto;padding:20px}
+.welcome{text-align:center;margin-top:18vh;color:#aabbd2}
+.message{margin:15px 0;display:flex}
+.message.user{justify-content:flex-end}
+.bubble{
+ max-width:85%;padding:13px 16px;border-radius:14px;
+ white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.5
 }
-
-.logo span{color:#a78bfa}
-
-nav a{
-  color:#cbd5e1;
-  text-decoration:none;
+.user .bubble{background:#2455a5}
+.assistant .bubble{background:#202e42}
+#form{display:flex;gap:9px;padding:15px;border-top:1px solid #29364b}
+#question{
+ flex:1;min-width:0;background:#202e42;color:white;
+ border:1px solid #43536b;border-radius:12px;
+ padding:14px;font-size:16px;outline:none
 }
-
-main{
-  max-width:850px;
-  margin:85px auto 40px;
-  padding:20px;
-  text-align:center;
-}
-
-.tag{
-  display:inline-block;
-  background:#172554;
-  color:#93c5fd;
-  padding:10px 17px;
-  border-radius:30px;
-  margin-bottom:25px;
-  font-size:13px;
-}
-
-h1{
-  font-size:clamp(38px,8vw,65px);
-  margin-bottom:18px;
-}
-
-h1 span{
-  background:linear-gradient(90deg,#60a5fa,#c084fc);
-  -webkit-background-clip:text;
-  color:transparent;
-}
-
-.subtitle{
-  color:#94a3b8;
-  line-height:1.7;
-  margin-bottom:35px;
-}
-
-.search-box{
-  display:flex;
-  align-items:center;
-  gap:8px;
-  padding:10px;
-  background:#111b30;
-  border:1px solid #334155;
-  border-radius:18px;
-}
-
-input{
-  flex:1;
-  min-width:0;
-  padding:15px 10px;
-  background:transparent;
-  border:0;
-  outline:none;
-  color:white;
-  font-size:16px;
-}
-
-button{
-  border:0;
-  cursor:pointer;
-  border-radius:12px;
-}
-
-.mic{
-  background:#24334d;
-  color:white;
-  padding:13px;
-  font-size:19px;
-}
-
-.search-btn{
-  background:linear-gradient(120deg,#2563eb,#9333ea);
-  color:white;
-  padding:15px 20px;
-  font-weight:bold;
-}
-
-.status{
-  color:#94a3b8;
-  margin-top:16px;
-  font-size:13px;
-}
-
-.result{
-  display:none;
-  margin-top:30px;
-  padding:22px;
-  background:#111b30;
-  border:1px solid #334155;
-  border-radius:16px;
-  text-align:left;
-}
-
-.result h3{
-  color:#93c5fd;
-  margin-bottom:15px;
-}
-
-#answer{
-  white-space:pre-wrap;
-  line-height:1.8;
-  overflow-wrap:anywhere;
-}
-
-.features{
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:15px;
-  margin-top:65px;
-}
-
-.feature{
-  background:#111b30;
-  border:1px solid #24334d;
-  border-radius:15px;
-  padding:22px 10px;
-}
-
-.feature div{font-size:27px;margin-bottom:12px}
-.feature h3{font-size:15px;margin-bottom:8px}
-.feature p{color:#94a3b8;font-size:12px;line-height:1.5}
-
-footer{
-  text-align:center;
-  color:#64748b;
-  padding:30px 10px;
-  font-size:12px;
-}
-
-@media(max-width:600px){
-  .features{grid-template-columns:1fr}
-  main{margin-top:65px}
-  .search-btn{padding:14px 12px}
+#send,#mic{background:#2563eb;color:white;font-size:16px}
+#mic{background:#334155}
+.small{text-align:center;color:#8494aa;font-size:11px;padding:0 10px 10px}
+@media(max-width:650px){
+ .sidebar{width:125px;padding:8px}
+ .logo{font-size:17px}
+ .chat-item{font-size:12px;padding:8px}
+ .deleteall{font-size:10px;padding:8px 3px}
+ #messages{padding:12px}
 }
 </style>
 </head>
 
 <body>
 
-<header>
-  <div class="logo">FINDORA<span> AI</span></div>
-  <nav><a href="#features">Features</a></nav>
-</header>
+<aside class="sidebar">
+ <div class="logo">FINDORA</div>
+ <button class="newchat" onclick="newChat()">+ New Chat</button>
+ <div class="history" id="history"></div>
+ <button class="deleteall" onclick="deleteAll()">Delete All Chats</button>
+</aside>
 
-<main>
+<main class="main">
+ <header>FINDORA AI</header>
+ <div id="messages">
+  <div class="welcome">
+   <h2>Welcome to FINDORA AI</h2>
+   <p>Ask anything. Let's find your answer.</p>
+  </div>
+ </div>
 
-<div class="tag">✦ YOUR SMART AI SEARCH ENGINE</div>
-
-<h1>Ask Anything.<br>
-<span>Discover Everything.</span></h1>
-
-<p class="subtitle">
-Discover knowledge, ask questions and explore
-the world with FINDORA AI.
-</p>
-
-<div class="search-box">
-
-<input
- id="question"
- type="text"
- placeholder="Ask FINDORA anything..."
- autocomplete="off"
->
-
-<button class="mic" onclick="startVoice()">🎤</button>
-
-<button class="search-btn" id="searchButton" onclick="search()">
-Search
-</button>
-
-</div>
-
-<div class="status" id="status">
-Your AI journey starts here.
-</div>
-
-<div class="result" id="result">
-<h3>✦ FINDORA AI ANSWER</h3>
-<p id="answer"></p>
-</div>
-
-<section class="features" id="features">
-
-<div class="feature">
-<div>🔎</div>
-<h3>Smart AI Search</h3>
-<p>Ask questions and explore knowledge.</p>
-</div>
-
-<div class="feature">
-<div>🌐</div>
-<h3>Multi Language</h3>
-<p>Ask in your preferred language.</p>
-</div>
-
-<div class="feature">
-<div>🎙️</div>
-<h3>Voice Search</h3>
-<p>Ask questions using your voice.</p>
-</div>
-
-</section>
+ <form id="form">
+  <button type="button" id="mic" onclick="voiceInput()">🎤</button>
+  <input id="question" placeholder="Ask FINDORA anything..." autocomplete="off">
+  <button id="send" type="submit">➤</button>
+ </form>
+ <div class="small">FINDORA AI • AI answers require an internet connection</div>
 </main>
 
-<footer>
-© 2026 FINDORA AI. All Rights Reserved.
-</footer>
-
 <script>
+const STORAGE_KEY = "findora_chats_v1";
 
-async function search(){
+let chats = [];
+let activeId = null;
+let busy = false;
 
- const input=document.getElementById("question");
- const question=input.value.trim();
+const messagesBox = document.getElementById("messages");
+const historyBox = document.getElementById("history");
+const input = document.getElementById("question");
+const sendButton = document.getElementById("send");
 
- const status=document.getElementById("status");
- const result=document.getElementById("result");
- const answer=document.getElementById("answer");
- const button=document.getElementById("searchButton");
-
- if(!question){
-   status.textContent="Please enter your question.";
-   return;
- }
-
- if(!navigator.onLine){
-   status.textContent="Internet connection is required.";
-   return;
- }
-
- if(typeof puter==="undefined"){
-   status.textContent="AI service is not loading. Refresh the page.";
-   return;
- }
-
- button.disabled=true;
- button.textContent="Thinking...";
- status.textContent="FINDORA is thinking...";
- result.style.display="block";
- answer.textContent="Generating your answer...";
-
+function loadChats(){
  try{
+  chats = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+  if(!Array.isArray(chats)) chats=[];
+ }catch(e){chats=[]}
+}
 
-   const response=await puter.ai.chat(question);
-
-   let text="";
-
-   if(typeof response==="string"){
-     text=response;
-   }
-   else if(response?.message?.content){
-     const content=response.message.content;
-     text=Array.isArray(content)
-       ? content.map(item=>item.text||"").join("\n")
-       : content;
-   }
-   else if(response?.text){
-     text=response.text;
-   }
-   else{
-     text=JSON.stringify(response);
-   }
-
-   answer.textContent=text || "No answer received.";
-   status.textContent="Answer generated successfully.";
-
- }
- catch(error){
-
-   answer.textContent=
-   "Sorry! AI service could not generate an answer. Please try again.";
-
-   status.textContent=
-   "AI connection error. Check your Puter login and internet.";
-
-   console.error(error);
-
- }
- finally{
-
-   button.disabled=false;
-   button.textContent="Search";
-
+function saveChats(){
+ try{
+  localStorage.setItem(STORAGE_KEY,JSON.stringify(chats));
+ }catch(e){
+  alert("Storage full. Please delete some old chats.");
  }
 }
 
-document.getElementById("question")
-.addEventListener("keydown",function(event){
- if(event.key==="Enter") search();
+function makeId(){
+ return Date.now().toString(36)+Math.random().toString(36).slice(2);
+}
+
+function newChat(){
+ const chat={
+  id:makeId(),
+  title:"New Chat",
+  messages:[]
+ };
+ chats.unshift(chat);
+ activeId=chat.id;
+ saveChats();
+ renderAll();
+ input.focus();
+}
+
+function currentChat(){
+ return chats.find(c=>c.id===activeId);
+}
+
+function renderHistory(){
+ historyBox.innerHTML="";
+ chats.forEach(chat=>{
+  const item=document.createElement("div");
+  item.className="chat-item"+(chat.id===activeId?" active":"");
+
+  const title=document.createElement("span");
+  title.textContent=chat.title;
+
+  title.onclick=()=>{
+   activeId=chat.id;
+   renderAll();
+  };
+
+  const del=document.createElement("button");
+  del.className="delete";
+  del.textContent="×";
+  del.title="Delete this chat";
+  del.onclick=(e)=>{
+   e.stopPropagation();
+   deleteChat(chat.id);
+  };
+
+  item.append(title,del);
+  historyBox.appendChild(item);
+ });
+}
+
+function renderMessages(){
+ messagesBox.innerHTML="";
+ const chat=currentChat();
+
+ if(!chat || chat.messages.length===0){
+  messagesBox.innerHTML=
+  '<div class="welcome"><h2>Welcome to FINDORA AI</h2><p>Ask anything. Let\\'s find your answer.</p></div>';
+  return;
+ }
+
+ chat.messages.forEach(msg=>{
+  const row=document.createElement("div");
+  row.className="message "+msg.role;
+
+  const bubble=document.createElement("div");
+  bubble.className="bubble";
+  bubble.textContent=msg.content;
+
+  row.appendChild(bubble);
+  messagesBox.appendChild(row);
+ });
+
+ messagesBox.scrollTop=messagesBox.scrollHeight;
+}
+
+function renderAll(){
+ renderHistory();
+ renderMessages();
+}
+
+function deleteChat(id){
+ if(!confirm("Delete this chat permanently?"))return;
+
+ chats=chats.filter(c=>c.id!==id);
+
+ if(activeId===id){
+  activeId=chats.length?chats[0].id:null;
+ }
+
+ saveChats();
+ renderAll();
+}
+
+function deleteAll(){
+ if(chats.length===0){
+  alert("There are no chats to delete.");
+  return;
+ }
+
+ if(!confirm("Are you sure? This will permanently delete ALL chats."))return;
+
+ chats=[];
+ activeId=null;
+ saveChats();
+ renderAll();
+}
+
+function makeTitle(text){
+ return text.length>28?text.slice(0,28)+"...":text;
+}
+
+async function askAI(chat){
+ if(!navigator.onLine){
+  addMessage(chat,"assistant","Internet connection is not available.");
+  return;
+ }
+
+ if(typeof puter==="undefined"){
+  addMessage(chat,"assistant","AI service could not load. Please refresh the page.");
+  return;
+ }
+
+ try{
+  const conversation=[
+   {
+    role:"system",
+    content:"You are FINDORA AI, a helpful and accurate assistant. Understand the user's language and answer in the same language. Maintain context from previous messages in this conversation. Be honest when you do not know an answer."
+   },
+   ...chat.messages.map(m=>({
+    role:m.role,
+    content:m.content
+   }))
+  ];
+
+  const response=await puter.ai.chat(conversation,{
+   model:"gpt-6-luna",
+   max_tokens:2048
+  });
+
+  let answer=response?.message?.content;
+
+  if(typeof answer!=="string"){
+   answer="Sorry, I could not generate a text answer. Please try again.";
+  }
+
+  addMessage(chat,"assistant",answer);
+
+ }catch(error){
+  addMessage(chat,"assistant",
+   "Sorry, AI could not answer right now. Please check your internet or AI service sign-in and try again."
+  );
+  console.error(error);
+ }
+}
+
+function addMessage(chat,role,content){
+ chat.messages.push({role,content});
+ saveChats();
+ renderAll();
+}
+
+document.getElementById("form").addEventListener("submit",async function(e){
+ e.preventDefault();
+
+ const question=input.value.trim();
+ if(!question || busy)return;
+
+ if(!activeId)newChat();
+
+ const chat=currentChat();
+ if(!chat)return;
+
+ if(chat.messages.length===0){
+  chat.title=makeTitle(question);
+ }
+
+ addMessage(chat,"user",question);
+ input.value="";
+
+ busy=true;
+ sendButton.disabled=true;
+ sendButton.textContent="...";
+
+ try{
+  await askAI(chat);
+ }finally{
+  busy=false;
+  sendButton.disabled=false;
+  sendButton.textContent="➤";
+ }
 });
 
-function startVoice(){
-
+function voiceInput(){
  const SpeechRecognition=
- window.SpeechRecognition ||
- window.webkitSpeechRecognition;
+ window.SpeechRecognition||window.webkitSpeechRecognition;
 
  if(!SpeechRecognition){
-   document.getElementById("status").textContent=
-   "Voice search is not supported in this browser.";
-   return;
+  alert("Voice typing is not supported in this browser.");
+  return;
+ }
+
+ if(!navigator.onLine){
+  alert("Internet connection is not available.");
+  return;
  }
 
  const recognition=new SpeechRecognition();
-
- recognition.lang="hi-IN";
- recognition.interimResults=false;
+ recognition.lang=navigator.language||"hi-IN";
  recognition.maxAlternatives=1;
-
- document.getElementById("status").textContent=
- "Listening... Speak now.";
+ recognition.interimResults=false;
 
  recognition.onresult=function(event){
-
-   const spoken=event.results[0][0].transcript;
-
-   document.getElementById("question").value=spoken;
-
-   search();
+  input.value=event.results[0][0].transcript;
+  input.focus();
  };
 
  recognition.onerror=function(){
-   document.getElementById("status").textContent=
-   "Voice recognition failed. Please try again.";
+  alert("Voice not recognized. Please try again.");
  };
 
  recognition.start();
 }
 
-</script>
+loadChats();
 
+if(chats.length){
+ activeId=chats[0].id;
+}
+
+renderAll();
+</script>
 </body>
 </html>
