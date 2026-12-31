@@ -1,0 +1,294 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d1c">
+
+<title>FINDORA AI - Smart Search Engine</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  font-family:Arial,sans-serif;
+  background:#080d1c;
+  color:white;
+  min-height:100vh;
+}
+
+header{
+  height:70px;
+  padding:0 6%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  border-bottom:1px solid #202b43;
+}
+
+.logo{
+  font-size:25px;
+  font-weight:bold;
+  letter-spacing:1px;
+  color:#60a5fa;
+}
+
+.logo span{
+  color:#a78bfa;
+}
+
+.menu{
+  display:flex;
+  gap:20px;
+}
+
+.menu a{
+  color:#cbd5e1;
+  text-decoration:none;
+  font-size:14px;
+}
+
+main{
+  max-width:850px;
+  margin:100px auto 40px;
+  padding:20px;
+  text-align:center;
+}
+
+.tag{
+  display:inline-block;
+  background:#172554;
+  color:#93c5fd;
+  padding:9px 16px;
+  border-radius:30px;
+  font-size:13px;
+  margin-bottom:25px;
+}
+
+h1{
+  font-size:clamp(38px,8vw,65px);
+  margin-bottom:18px;
+  letter-spacing:-2px;
+}
+
+h1 span{
+  background:linear-gradient(90deg,#60a5fa,#c084fc);
+  -webkit-background-clip:text;
+  color:transparent;
+}
+
+.subtitle{
+  color:#94a3b8;
+  font-size:16px;
+  line-height:1.7;
+  margin-bottom:35px;
+}
+
+.search-box{
+  display:flex;
+  align-items:center;
+  background:#111b30;
+  border:1px solid #334155;
+  border-radius:18px;
+  padding:10px;
+  gap:8px;
+  box-shadow:0 15px 50px #0005;
+}
+
+.search-box input{
+  flex:1;
+  min-width:0;
+  background:transparent;
+  border:none;
+  outline:none;
+  color:white;
+  padding:15px 10px;
+  font-size:16px;
+}
+
+button{
+  border:none;
+  cursor:pointer;
+}
+
+.mic{
+  background:#24334d;
+  color:white;
+  border-radius:12px;
+  padding:13px;
+  font-size:19px;
+}
+
+.search-btn{
+  background:linear-gradient(120deg,#2563eb,#9333ea);
+  color:white;
+  border-radius:12px;
+  padding:15px 22px;
+  font-weight:bold;
+}
+
+.status{
+  color:#94a3b8;
+  font-size:13px;
+  margin-top:15px;
+}
+
+.result{
+  display:none;
+  margin-top:30px;
+  background:#111b30;
+  border:1px solid #334155;
+  border-radius:16px;
+  padding:22px;
+  text-align:left;
+  line-height:1.7;
+}
+
+.result h3{
+  color:#93c5fd;
+  margin-bottom:10px;
+}
+
+.features{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:15px;
+  margin-top:65px;
+}
+
+.feature{
+  background:#111b30;
+  border:1px solid #24334d;
+  border-radius:15px;
+  padding:22px 10px;
+}
+
+.feature div{
+  font-size:27px;
+  margin-bottom:12px;
+}
+
+.feature h3{
+  font-size:15px;
+  margin-bottom:8px;
+}
+
+.feature p{
+  color:#94a3b8;
+  font-size:12px;
+  line-height:1.5;
+}
+
+footer{
+  text-align:center;
+  color:#64748b;
+  padding:30px 10px;
+  font-size:12px;
+}
+
+@media(max-width:600px){
+  main{
+    margin-top:75px;
+  }
+  .menu{
+    gap:10px;
+  }
+  .menu a{
+    font-size:12px;
+  }
+  .features{
+    grid-template-columns:1fr;
+    margin-top:40px;
+  }
+  .search-btn{
+    padding:14px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">FINDORA<span> AI</span></div>
+
+  <nav class="menu">
+    <a href="#">Home</a>
+    <a href="#features">Features</a>
+  </nav>
+</header>
+
+<main>
+
+  <div class="tag">✦ YOUR SMART AI SEARCH ENGINE</div>
+
+  <h1>Ask Anything.<br>
+    <span>Discover Everything.</span>
+  </h1>
+
+  <p class="subtitle">
+    Search smarter, explore knowledge and discover
+    new possibilities with FINDORA AI.
+  </p>
+
+  <div class="search-box">
+
+    <input
+      type="text"
+      id="question"
+      placeholder="Ask FINDORA anything..."
+      autocomplete="off"
+    >
+
+    <button class="mic" onclick="startVoice()" title="Voice Search">
+      🎤
+    </button>
+
+    <button class="search-btn" onclick="search()">
+      Search
+    </button>
+
+  </div>
+
+  <div class="status" id="status">
+    Your intelligent search journey starts here.
+  </div>
+
+  <div class="result" id="result">
+    <h3>FINDORA AI</h3>
+    <p id="answer"></p>
+  </div>
+
+  <section class="features" id="features">
+
+    <div class="feature">
+      <div>🔎</div>
+      <h3>Smart Search</h3>
+      <p>Explore information with intelligent search.</p>
+    </div>
+
+    <div class="feature">
+      <div>🌐</div>
+      <h3>Multi Language</h3>
+      <p>Designed for people around the world.</p>
+    </div>
+
+    <div class="feature">
+      <div>🎙️</div>
+      <h3>Voice Search</h3>
+      <p>Ask questions using your voice.</p>
+    </div>
+
+  </section>
+
+</main>
+
+<footer>
+  © 2026 FINDORA AI. All Rights Reserved.
+</footer>
+
