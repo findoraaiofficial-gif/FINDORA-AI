@@ -440,6 +440,25 @@ function voiceInput(){
 loadChats();
 activeId=null;
 renderAll();
+
+const upgradeBox = document.createElement("div");
+upgradeBox.className = "options";
+
+[
+  ["🖼️", "Image बनाओ"],
+  ["🎬", "Video बनाओ"],
+  ["🎵", "Music बनाओ"]
+].forEach(item => {
+  const btn = document.createElement("button");
+  btn.className = "option";
+  btn.innerHTML = item[0] + " " + item[1];
+  btn.onclick = () => {
+    window.location.href = "plans.html";
+  };
+  upgradeBox.appendChild(btn);
+});
+
+document.getElementById("messages").appendChild(upgradeBox);
 </script>
 </body>
 </html>
