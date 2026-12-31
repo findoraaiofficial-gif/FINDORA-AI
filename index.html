@@ -6,14 +6,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#080d1c">
 
-<title>FINDORA AI - Smart Search Engine</title>
+<title>FINDORA AI - Intelligent Search</title>
+
+<script src="https://js.puter.com/v2/"></script>
 
 <style>
-*{
-  margin:0;
-  padding:0;
-  box-sizing:border-box;
-}
+*{box-sizing:border-box;margin:0;padding:0}
 
 body{
   font-family:Arial,sans-serif;
@@ -28,34 +26,25 @@ header{
   display:flex;
   align-items:center;
   justify-content:space-between;
-  border-bottom:1px solid #202b43;
+  border-bottom:1px solid #26334b;
 }
 
 .logo{
   font-size:25px;
   font-weight:bold;
-  letter-spacing:1px;
   color:#60a5fa;
 }
 
-.logo span{
-  color:#a78bfa;
-}
+.logo span{color:#a78bfa}
 
-.menu{
-  display:flex;
-  gap:20px;
-}
-
-.menu a{
+nav a{
   color:#cbd5e1;
   text-decoration:none;
-  font-size:14px;
 }
 
 main{
   max-width:850px;
-  margin:100px auto 40px;
+  margin:85px auto 40px;
   padding:20px;
   text-align:center;
 }
@@ -64,16 +53,15 @@ main{
   display:inline-block;
   background:#172554;
   color:#93c5fd;
-  padding:9px 16px;
+  padding:10px 17px;
   border-radius:30px;
-  font-size:13px;
   margin-bottom:25px;
+  font-size:13px;
 }
 
 h1{
   font-size:clamp(38px,8vw,65px);
   margin-bottom:18px;
-  letter-spacing:-2px;
 }
 
 h1 span{
@@ -84,7 +72,6 @@ h1 span{
 
 .subtitle{
   color:#94a3b8;
-  font-size:16px;
   line-height:1.7;
   margin-bottom:35px;
 }
@@ -92,34 +79,33 @@ h1 span{
 .search-box{
   display:flex;
   align-items:center;
+  gap:8px;
+  padding:10px;
   background:#111b30;
   border:1px solid #334155;
   border-radius:18px;
-  padding:10px;
-  gap:8px;
-  box-shadow:0 15px 50px #0005;
 }
 
-.search-box input{
+input{
   flex:1;
   min-width:0;
+  padding:15px 10px;
   background:transparent;
-  border:none;
+  border:0;
   outline:none;
   color:white;
-  padding:15px 10px;
   font-size:16px;
 }
 
 button{
-  border:none;
+  border:0;
   cursor:pointer;
+  border-radius:12px;
 }
 
 .mic{
   background:#24334d;
   color:white;
-  border-radius:12px;
   padding:13px;
   font-size:19px;
 }
@@ -127,31 +113,35 @@ button{
 .search-btn{
   background:linear-gradient(120deg,#2563eb,#9333ea);
   color:white;
-  border-radius:12px;
-  padding:15px 22px;
+  padding:15px 20px;
   font-weight:bold;
 }
 
 .status{
   color:#94a3b8;
+  margin-top:16px;
   font-size:13px;
-  margin-top:15px;
 }
 
 .result{
   display:none;
   margin-top:30px;
+  padding:22px;
   background:#111b30;
   border:1px solid #334155;
   border-radius:16px;
-  padding:22px;
   text-align:left;
-  line-height:1.7;
 }
 
 .result h3{
   color:#93c5fd;
-  margin-bottom:10px;
+  margin-bottom:15px;
+}
+
+#answer{
+  white-space:pre-wrap;
+  line-height:1.8;
+  overflow-wrap:anywhere;
 }
 
 .features{
@@ -168,21 +158,9 @@ button{
   padding:22px 10px;
 }
 
-.feature div{
-  font-size:27px;
-  margin-bottom:12px;
-}
-
-.feature h3{
-  font-size:15px;
-  margin-bottom:8px;
-}
-
-.feature p{
-  color:#94a3b8;
-  font-size:12px;
-  line-height:1.5;
-}
+.feature div{font-size:27px;margin-bottom:12px}
+.feature h3{font-size:15px;margin-bottom:8px}
+.feature p{color:#94a3b8;font-size:12px;line-height:1.5}
 
 footer{
   text-align:center;
@@ -192,22 +170,9 @@ footer{
 }
 
 @media(max-width:600px){
-  main{
-    margin-top:75px;
-  }
-  .menu{
-    gap:10px;
-  }
-  .menu a{
-    font-size:12px;
-  }
-  .features{
-    grid-template-columns:1fr;
-    margin-top:40px;
-  }
-  .search-btn{
-    padding:14px;
-  }
+  .features{grid-template-columns:1fr}
+  main{margin-top:65px}
+  .search-btn{padding:14px 12px}
 }
 </style>
 </head>
@@ -216,79 +181,196 @@ footer{
 
 <header>
   <div class="logo">FINDORA<span> AI</span></div>
-
-  <nav class="menu">
-    <a href="#">Home</a>
-    <a href="#features">Features</a>
-  </nav>
+  <nav><a href="#features">Features</a></nav>
 </header>
 
 <main>
 
-  <div class="tag">✦ YOUR SMART AI SEARCH ENGINE</div>
+<div class="tag">✦ YOUR SMART AI SEARCH ENGINE</div>
 
-  <h1>Ask Anything.<br>
-    <span>Discover Everything.</span>
-  </h1>
+<h1>Ask Anything.<br>
+<span>Discover Everything.</span></h1>
 
-  <p class="subtitle">
-    Search smarter, explore knowledge and discover
-    new possibilities with FINDORA AI.
-  </p>
+<p class="subtitle">
+Discover knowledge, ask questions and explore
+the world with FINDORA AI.
+</p>
 
-  <div class="search-box">
+<div class="search-box">
 
-    <input
-      type="text"
-      id="question"
-      placeholder="Ask FINDORA anything..."
-      autocomplete="off"
-    >
+<input
+ id="question"
+ type="text"
+ placeholder="Ask FINDORA anything..."
+ autocomplete="off"
+>
 
-    <button class="mic" onclick="startVoice()" title="Voice Search">
-      🎤
-    </button>
+<button class="mic" onclick="startVoice()">🎤</button>
 
-    <button class="search-btn" onclick="search()">
-      Search
-    </button>
+<button class="search-btn" id="searchButton" onclick="search()">
+Search
+</button>
 
-  </div>
+</div>
 
-  <div class="status" id="status">
-    Your intelligent search journey starts here.
-  </div>
+<div class="status" id="status">
+Your AI journey starts here.
+</div>
 
-  <div class="result" id="result">
-    <h3>FINDORA AI</h3>
-    <p id="answer"></p>
-  </div>
+<div class="result" id="result">
+<h3>✦ FINDORA AI ANSWER</h3>
+<p id="answer"></p>
+</div>
 
-  <section class="features" id="features">
+<section class="features" id="features">
 
-    <div class="feature">
-      <div>🔎</div>
-      <h3>Smart Search</h3>
-      <p>Explore information with intelligent search.</p>
-    </div>
+<div class="feature">
+<div>🔎</div>
+<h3>Smart AI Search</h3>
+<p>Ask questions and explore knowledge.</p>
+</div>
 
-    <div class="feature">
-      <div>🌐</div>
-      <h3>Multi Language</h3>
-      <p>Designed for people around the world.</p>
-    </div>
+<div class="feature">
+<div>🌐</div>
+<h3>Multi Language</h3>
+<p>Ask in your preferred language.</p>
+</div>
 
-    <div class="feature">
-      <div>🎙️</div>
-      <h3>Voice Search</h3>
-      <p>Ask questions using your voice.</p>
-    </div>
+<div class="feature">
+<div>🎙️</div>
+<h3>Voice Search</h3>
+<p>Ask questions using your voice.</p>
+</div>
 
-  </section>
-
+</section>
 </main>
 
 <footer>
-  © 2026 FINDORA AI. All Rights Reserved.
+© 2026 FINDORA AI. All Rights Reserved.
 </footer>
 
+<script>
+
+async function search(){
+
+ const input=document.getElementById("question");
+ const question=input.value.trim();
+
+ const status=document.getElementById("status");
+ const result=document.getElementById("result");
+ const answer=document.getElementById("answer");
+ const button=document.getElementById("searchButton");
+
+ if(!question){
+   status.textContent="Please enter your question.";
+   return;
+ }
+
+ if(!navigator.onLine){
+   status.textContent="Internet connection is required.";
+   return;
+ }
+
+ if(typeof puter==="undefined"){
+   status.textContent="AI service is not loading. Refresh the page.";
+   return;
+ }
+
+ button.disabled=true;
+ button.textContent="Thinking...";
+ status.textContent="FINDORA is thinking...";
+ result.style.display="block";
+ answer.textContent="Generating your answer...";
+
+ try{
+
+   const response=await puter.ai.chat(question);
+
+   let text="";
+
+   if(typeof response==="string"){
+     text=response;
+   }
+   else if(response?.message?.content){
+     const content=response.message.content;
+     text=Array.isArray(content)
+       ? content.map(item=>item.text||"").join("\n")
+       : content;
+   }
+   else if(response?.text){
+     text=response.text;
+   }
+   else{
+     text=JSON.stringify(response);
+   }
+
+   answer.textContent=text || "No answer received.";
+   status.textContent="Answer generated successfully.";
+
+ }
+ catch(error){
+
+   answer.textContent=
+   "Sorry! AI service could not generate an answer. Please try again.";
+
+   status.textContent=
+   "AI connection error. Check your Puter login and internet.";
+
+   console.error(error);
+
+ }
+ finally{
+
+   button.disabled=false;
+   button.textContent="Search";
+
+ }
+}
+
+document.getElementById("question")
+.addEventListener("keydown",function(event){
+ if(event.key==="Enter") search();
+});
+
+function startVoice(){
+
+ const SpeechRecognition=
+ window.SpeechRecognition ||
+ window.webkitSpeechRecognition;
+
+ if(!SpeechRecognition){
+   document.getElementById("status").textContent=
+   "Voice search is not supported in this browser.";
+   return;
+ }
+
+ const recognition=new SpeechRecognition();
+
+ recognition.lang="hi-IN";
+ recognition.interimResults=false;
+ recognition.maxAlternatives=1;
+
+ document.getElementById("status").textContent=
+ "Listening... Speak now.";
+
+ recognition.onresult=function(event){
+
+   const spoken=event.results[0][0].transcript;
+
+   document.getElementById("question").value=spoken;
+
+   search();
+ };
+
+ recognition.onerror=function(){
+   document.getElementById("status").textContent=
+   "Voice recognition failed. Please try again.";
+ };
+
+ recognition.start();
+}
+
+</script>
+
+</body>
+</html>
