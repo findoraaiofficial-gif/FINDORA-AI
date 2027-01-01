@@ -1,79 +1,127 @@
 
 exports.handler = async function (event) {
+  const headers = {
+    "Content-Type": "application/json",
+    "Cache-Control": "no-store"
+  };
+
+  const reply = (statusCode, data) => ({
+    statusCode,
+    headers,
+    body: JSON.stringify(data)
+  });
+
   if (event.httpMethod !== "POST") {
-    return {
-      statusCode: 405,
-      body: JSON.stringify({ error: "POST method required" })
-    };
+    return reply(405, { error: "POST method required" });
+  }
+
+  let body;
+
+  try {
+    body = JSON.parse(event.body || "{}");
+  } catch {
+    return reply(400, { error: "Invalid JSON request" });
+  }
+
+  const id = body.id;
+
+  if (
+    typeof id !== "string" ||
+    id.length < 1 ||
+    id.length > 128 ||
+    !/^[a-zA-Z0-9_-]+$/.test(id)
+  ) {
+    return reply(400, { error: "Invalid image job ID" });
   }
 
   try {
-    const { id } = JSON.parse(event.body || "{}");
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 15000);
 
-    if (!id) {
-      return {
-        statusCode: 400,
-        body: JSON.stringify({ error: "Image ID is required" })
-      };
+    let checkResponse;
+
+    try {
+      checkResponse = await fetch(
+        `https://aihorde.net/api/v2/generate/check/${encodeURIComponent(id)}`,
+        {
+          method: "GET",
+          headers: { Accept: "application/json" },
+          signal: controller.signal
+        }
+      );
+    } finally {
+      clearTimeout(timeout);
     }
 
-    const checkResponse = await fetch(
-      `https://aihorde.net/api/v2/generate/check/${encodeURIComponent(id)}`
-    );
+    if (!checkResponse.ok) {
+      return reply(502, {
+        error: "Image status provider error"
+      });
+    }
 
     const check = await checkResponse.json();
 
-    if (!checkResponse.ok) {
-      return {
-        statusCode: checkResponse.status,
-        body: JSON.stringify({ error: "Status check failed" })
-      };
-    }
-
     if (check.faulted) {
-      return {
-        statusCode: 500,
-        body: JSON.stringify({ error: "Image generation failed" })
-      };
+      return reply(500, {
+        error: "Image generation failed"
+      });
     }
 
     if (!check.done) {
-      return {
-        statusCode: 200,
-        body: JSON.stringify({
-          done: false,
-          waiting: check.waiting,
-          processing: check.processing
-        })
-      };
+      return reply(200, {
+        done: false,
+        waiting: Number(check.waiting) || 0,
+        processing: Number(check.processing) || 0
+      });
     }
 
-    const resultResponse = await fetch(
-      `https://aihorde.net/api/v2/generate/status/${encodeURIComponent(id)}`
+    const resultController = new AbortController();
+    const resultTimeout = setTimeout(
+      () => resultController.abort(),
+      15000
     );
+
+    let resultResponse;
+
+    try {
+      resultResponse = await fetch(
+        `https://aihorde.net/api/v2/generate/status/${encodeURIComponent(id)}`,
+        {
+          method: "GET",
+          headers: { Accept: "application/json" },
+          signal: resultController.signal
+        }
+      );
+    } finally {
+      clearTimeout(resultTimeout);
+    }
+
+    if (!resultResponse.ok) {
+      return reply(502, {
+        error: "Image result provider error"
+      });
+    }
 
     const result = await resultResponse.json();
 
-    if (!resultResponse.ok || !result.generations?.length) {
-      return {
-        statusCode: 500,
-        body: JSON.stringify({ error: "Image result unavailable" })
-      };
+    const image = result.generations?.[0]?.img;
+
+    if (typeof image !== "string" || !image.trim()) {
+      return reply(500, {
+        error: "Image result unavailable"
+      });
     }
 
-    return {
-      statusCode: 200,
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        done: true,
-        image: result.generations[0].img
-      })
-    };
+    return reply(200, {
+      done: true,
+      image: image
+    });
 
   } catch (error) {
-    return {
-      statusCode: 500,
-      body: JSON.stringify({ error: "Image check failed" })
-    };
+    console.error("FINDORA image status error:", error);
+
+    return reply(502, {
+      error: "Could not check image status. Please try again."
+    });
   }
 };
