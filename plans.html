@@ -3,73 +3,84 @@
 <html lang="hi">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>FINDORA AI - Subscription Plans</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FINDORA AI - Plans</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;padding:16px;background:#080d19;color:white;font-family:Arial,sans-serif}
-header{text-align:center;padding:22px 5px}
-.logo{font-size:29px;font-weight:bold;color:#70adff}
-header p,.muted{color:#aebbd0;line-height:1.6}
+header{text-align:center;padding:20px 5px}
+.logo{font-size:28px;font-weight:bold;color:#70adff}
+p{color:#b8c6da;line-height:1.6}
 .container{max-width:1100px;margin:auto}
-.section{background:#121d31;border:1px solid #293c59;padding:18px;border-radius:15px;margin:20px 0}
-select{width:100%;padding:14px;background:#202e45;color:white;border:1px solid #486080;border-radius:9px;font-size:16px;margin-top:10px}
-.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}
-.card{background:#121d31;border:1px solid #293c59;border-radius:15px;padding:19px}
+.section,.card{background:#121d31;border:1px solid #293c59;padding:18px;border-radius:14px;margin:16px 0}
+select{width:100%;padding:13px;background:#202e45;color:white;border:1px solid #486080;border-radius:9px;font-size:16px;margin-top:10px}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.card{margin:0}
 .card.selected{border:2px solid #438cff}
 .tag{display:inline-block;background:#234b80;padding:6px 10px;border-radius:20px;font-size:12px}
-.price{font-size:29px;font-weight:bold;margin:15px 0 5px}
-.old{color:#8794a9;text-decoration:line-through;font-size:15px}
-.saving{color:#62d99a;font-size:14px;margin:8px 0}
+.price{font-size:29px;font-weight:bold;margin:14px 0 5px}
+.old{color:#8794a9;text-decoration:line-through}
+.saving{color:#62d99a;font-size:14px}
 ul{padding-left:20px;color:#dce5f5;line-height:1.9}
 button{width:100%;padding:13px;border:0;border-radius:9px;background:#397eea;color:white;font-size:15px;font-weight:bold;margin-top:12px;cursor:pointer}
-.payment-option{display:flex;align-items:flex-start;gap:12px;line-height:1.6;margin:17px 0}
-.payment-option input{width:19px;height:19px;margin-top:3px}
-.summary{background:#172944;border:1px solid #41638e;padding:18px;border-radius:12px;margin-top:18px}
+.summary{background:#172944;border:1px solid #41638e;padding:18px;border-radius:12px;margin-top:20px}
 .total{font-size:30px;font-weight:bold;color:#7eb4ff}
 .note{font-size:13px;color:#bdc9dc;line-height:1.7}
 .back{display:block;text-align:center;color:#7eb4ff;margin:25px}
 </style>
 </head>
-
 <body>
+
 <header>
  <div class="logo">✦ FINDORA AI</div>
- <h1>Choose Your Plan</h1>
+ <h1>Subscription Plans</h1>
  <p>अपनी जरूरत के अनुसार प्लान चुनें।<br>
- सभी सुविधाएँ और कीमतें भुगतान से पहले देखें।</p>
+ अभी Free Beta उपलब्ध है। Paid Payment सुविधा विकासाधीन है।</p>
 </header>
 
 <div class="container">
 
 <div class="section">
  <h2>Subscription की अवधि</h2>
- <select id="duration" onchange="updatePrices()">
+ <select id="duration">
   <option value="1">1 दिन</option>
   <option value="14">14 दिन</option>
-  <option value="28" selected>28 दिन (1 महीना)</option>
-  <option value="90">3 महीने</option>
-  <option value="180">6 महीने</option>
-  <option value="365">1 साल</option>
+  <option value="28" selected>28 दिन</option>
+  <option value="90">90 दिन</option>
+  <option value="180">180 दिन</option>
+  <option value="365">365 दिन</option>
  </select>
- <p class="note">लंबी अवधि पर ज्यादा छूट मिलेगी। रोज के क्रेडिट प्लान चालू रहने के दौरान मिलेंगे।</p>
+ <p class="note">लंबी अवधि पर प्रस्तावित छूट दिखाई जाएगी। अंतिम कीमत भुगतान प्रणाली शुरू होने से पहले तय होगी।</p>
 </div>
 
 <h2>अपना प्लान चुनें</h2>
+
 <div class="plans">
 
-<div class="card selected" id="starter">
+<div class="card selected" id="free">
+ <span class="tag">FREE BETA</span>
+ <h2>Free Plan</h2>
+ <div class="price">₹0</div>
+ <ul>
+  <li>AI Chat (उपलब्ध सेवा के अनुसार)</li>
+  <li>प्रतिदिन 2 Image का प्रस्तावित लक्ष्य</li>
+  <li>सीमित उपयोग</li>
+  <li>कोई भुगतान नहीं</li>
+ </ul>
+ <button onclick="choosePlan('free')">Select Free</button>
+</div>
+
+<div class="card" id="starter">
  <span class="tag">STARTER</span>
  <h2>Starter Plan</h2>
  <div class="old" id="old-starter"></div>
  <div class="price" id="price-starter">₹199</div>
  <div class="saving" id="save-starter"></div>
  <ul>
-  <li>रोज 5 AI इमेज</li>
-  <li>रोज 1 AI वीडियो</li>
-  <li>रोज 1 AI म्यूजिक</li>
-  <li>10 सेकंड तक वीडियो</li>
-  <li>सामान्य AI चैट</li>
+  <li>प्रस्तावित 5 Images प्रतिदिन</li>
+  <li>प्रस्तावित 1 Video प्रतिदिन</li>
+  <li>प्रस्तावित 1 Music प्रतिदिन</li>
+  <li>सामान्य AI Chat</li>
  </ul>
  <button onclick="choosePlan('starter')">Select Starter</button>
 </div>
@@ -81,27 +92,25 @@ button{width:100%;padding:13px;border:0;border-radius:9px;background:#397eea;col
  <div class="price" id="price-basic">₹499</div>
  <div class="saving" id="save-basic"></div>
  <ul>
-  <li>रोज 15 AI इमेज</li>
-  <li>रोज 3 AI वीडियो</li>
-  <li>रोज 3 AI म्यूजिक</li>
-  <li>10 सेकंड तक वीडियो</li>
-  <li>सामान्य AI चैट</li>
+  <li>प्रस्तावित 15 Images प्रतिदिन</li>
+  <li>प्रस्तावित 3 Videos प्रतिदिन</li>
+  <li>प्रस्तावित 3 Music प्रतिदिन</li>
+  <li>सामान्य AI Chat</li>
  </ul>
  <button onclick="choosePlan('basic')">Select Basic</button>
 </div>
 
 <div class="card" id="creator">
- <span class="tag">POPULAR · CREATOR</span>
+ <span class="tag">CREATOR</span>
  <h2>Creator Plan</h2>
  <div class="old" id="old-creator"></div>
  <div class="price" id="price-creator">₹999</div>
  <div class="saving" id="save-creator"></div>
  <ul>
-  <li>रोज 30 AI इमेज</li>
-  <li>रोज 5 AI वीडियो</li>
-  <li>रोज 5 AI म्यूजिक</li>
-  <li>10 सेकंड तक वीडियो</li>
-  <li>सामान्य AI चैट</li>
+  <li>प्रस्तावित 30 Images प्रतिदिन</li>
+  <li>प्रस्तावित 5 Videos प्रतिदिन</li>
+  <li>प्रस्तावित 5 Music प्रतिदिन</li>
+  <li>सामान्य AI Chat</li>
  </ul>
  <button onclick="choosePlan('creator')">Select Creator</button>
 </div>
@@ -113,61 +122,35 @@ button{width:100%;padding:13px;border:0;border-radius:9px;background:#397eea;col
  <div class="price" id="price-pro">₹1,999</div>
  <div class="saving" id="save-pro"></div>
  <ul>
-  <li>रोज 60 AI इमेज</li>
-  <li>रोज 10 AI वीडियो</li>
-  <li>रोज 10 AI म्यूजिक</li>
-  <li>10 सेकंड तक वीडियो</li>
-  <li>सामान्य AI चैट</li>
-  <li>प्राथमिकता वाली जनरेशन</li>
+  <li>प्रस्तावित 60 Images प्रतिदिन</li>
+  <li>प्रस्तावित 10 Videos प्रतिदिन</li>
+  <li>प्रस्तावित 10 Music प्रतिदिन</li>
+  <li>प्राथमिकता वाली जनरेशन का प्रस्ताव</li>
  </ul>
  <button onclick="choosePlan('pro')">Select Pro</button>
 </div>
 
 </div>
 
-<div class="section">
- <h2>भुगतान का तरीका</h2>
-
- <label class="payment-option">
-  <input type="radio" name="payment" value="once" checked>
-  <span><b>One-Time Payment</b><br>
-  एक बार भुगतान करें। अगली बार खुद प्लान खरीदें।</span>
- </label>
-
- <label class="payment-option">
-  <input type="radio" name="payment" value="auto">
-  <span><b>Auto Pay (वैकल्पिक)</b><br>
-  ग्राहक की अलग अनुमति से अगली अवधि का भुगतान अपने आप होगा।</span>
- </label>
-
- <label class="payment-option">
-  <input type="checkbox" id="autoConsent">
-  <span>मैं Auto Pay चालू करने और निर्धारित भुगतान की अलग अनुमति देता हूँ।</span>
- </label>
-
- <p class="note">Auto Pay डिफॉल्ट रूप से बंद रहेगा। ग्राहक इसे कभी भी बंद कर सकेगा।</p>
-</div>
-
 <div class="summary">
- <h2>आपका ऑर्डर</h2>
- <p>प्लान: <b id="selectedName">Starter Plan</b></p>
+ <h2>आपका चयन</h2>
+ <p>प्लान: <b id="selectedName">Free Plan</b></p>
  <p>अवधि: <b id="selectedDuration">28 दिन</b></p>
- <p>छूट: <b id="selectedDiscount">3%</b></p>
- <p>भुगतान: <b id="selectedPayment">One-Time Payment</b></p>
- <p>बिना छूट की कीमत: <b id="selectedOld">₹199</b></p>
- <div class="total" id="selectedTotal">₹193</div>
- <p class="saving" id="selectedSaving">आपकी बचत: ₹6</p>
+ <p>छूट: <b id="selectedDiscount">0%</b></p>
+ <p>बिना छूट की कीमत: <b id="selectedOld">₹0</b></p>
+ <div class="total" id="selectedTotal">₹0</div>
+ <p class="saving" id="selectedSaving">बचत: ₹0</p>
  <button onclick="continuePayment()">Continue</button>
- <p class="note">अभी वास्तविक भुगतान सुविधा कनेक्ट नहीं है। कोई पैसा नहीं लिया जाएगा।</p>
+ <p class="note" id="paymentNote">Free Beta चुना गया है। कोई भुगतान नहीं होगा।</p>
 </div>
 
 <div class="section note">
- <b>जरूरी नियम:</b><br>
- • रोज के क्रेडिट अगले दिन रीसेट होंगे।<br>
- • इस्तेमाल न हुए क्रेडिट आगे नहीं जुड़ेंगे।<br>
- • वीडियो अधिकतम 10 सेकंड का होगा।<br>
- • म्यूजिक की लंबाई और सीमाएँ सेवा शुरू होने से पहले बताई जाएँगी।<br>
- • सभी कीमतें प्रस्तावित हैं। API खर्च और पेमेंट फीस जाँचने के बाद ही अंतिम होंगी।
+ <b>महत्वपूर्ण जानकारी</b><br>
+ • ये Paid Plan कीमतें और Limits प्रस्तावित हैं।<br>
+ • वास्तविक Credits और Limits सर्वर पर लागू होने के बाद ही पक्के होंगे।<br>
+ • Payment Gateway और सुरक्षित Backend अभी कनेक्ट नहीं हैं।<br>
+ • Auto Pay अभी उपलब्ध नहीं है।<br>
+ • भुगतान सुविधा शुरू होने से पहले सभी नियम और कीमतें स्पष्ट दिखाई जाएँगी।
 </div>
 
 <a class="back" href="index.html">← FINDORA AI पर वापस जाएँ</a>
@@ -175,22 +158,15 @@ button{width:100%;padding:13px;border:0;border-radius:9px;background:#397eea;col
 
 <script>
 const plans={
+ free:{name:"Free Plan",price:0},
  starter:{name:"Starter Plan",price:199},
  basic:{name:"Basic Plan",price:499},
  creator:{name:"Creator Plan",price:999},
  pro:{name:"Pro Plan",price:1999}
 };
 
-const discounts={
- 1:0,
- 14:0,
- 28:3,
- 90:5,
- 180:8,
- 365:10
-};
-
-let selectedPlan="starter";
+const discounts={1:0,14:0,28:3,90:5,180:8,365:10};
+let selectedPlan="free";
 
 function money(n){
  return "₹"+Math.round(n).toLocaleString("en-IN");
@@ -199,71 +175,62 @@ function money(n){
 function getPrice(key){
  const days=Number(document.getElementById("duration").value);
  const base=plans[key].price*days/28;
- const discount=discounts[days];
- const final=base*(1-discount/100);
+ const discount=key==="free"?0:discounts[days];
  return {
-  base:base,
-  final:final,
-  saving:base-final,
-  discount:discount
+  base,
+  final:base*(1-discount/100),
+  saving:base*discount/100,
+  discount
  };
 }
 
 function updatePrices(){
- for(const key in plans){
+ ["starter","basic","creator","pro"].forEach(key=>{
   const p=getPrice(key);
   document.getElementById("old-"+key).textContent=
-   p.discount>0?money(p.base):"";
+   p.discount?money(p.base):"";
   document.getElementById("price-"+key).textContent=money(p.final);
   document.getElementById("save-"+key).textContent=
-   p.discount>0?"आपकी बचत "+money(p.saving):"कोई छूट नहीं";
- }
+   p.discount?"बचत "+money(p.saving):"कोई छूट नहीं";
+ });
  updateSummary();
 }
 
 function choosePlan(key){
  selectedPlan=key;
- document.querySelectorAll(".card").forEach(c=>
-  c.classList.remove("selected")
- );
+ document.querySelectorAll(".card").forEach(c=>c.classList.remove("selected"));
  document.getElementById(key).classList.add("selected");
  updateSummary();
 }
 
 function updateSummary(){
  const p=getPrice(selectedPlan);
- const days=Number(document.getElementById("duration").value);
- const durationText=document.getElementById("duration").selectedOptions[0].text;
- const payment=document.querySelector('input[name="payment"]:checked').value;
+ const duration=document.getElementById("duration");
+ const durationText=duration.options[duration.selectedIndex].text;
 
  document.getElementById("selectedName").textContent=plans[selectedPlan].name;
  document.getElementById("selectedDuration").textContent=durationText;
  document.getElementById("selectedDiscount").textContent=p.discount+"%";
- document.getElementById("selectedPayment").textContent=
-  payment==="auto"?"Auto Pay (अलग अनुमति जरूरी)":"One-Time Payment";
  document.getElementById("selectedOld").textContent=money(p.base);
  document.getElementById("selectedTotal").textContent=money(p.final);
- document.getElementById("selectedSaving").textContent=
-  "आपकी बचत: "+money(p.saving);
-}
+ document.getElementById("selectedSaving").textContent="बचत: "+money(p.saving);
 
-document.querySelectorAll('input[name="payment"]').forEach(el=>{
- el.addEventListener("change",updateSummary);
-});
-document.getElementById("autoConsent").addEventListener("change",updateSummary);
+ document.getElementById("paymentNote").textContent=
+ selectedPlan==="free"
+ ?"Free Beta चुना गया है। कोई भुगतान नहीं होगा।"
+ :"यह प्रस्तावित Paid Plan है। Payment सुविधा अभी चालू नहीं है।";
+}
 
 function continuePayment(){
- const payment=document.querySelector('input[name="payment"]:checked').value;
- const consent=document.getElementById("autoConsent").checked;
-
- if(payment==="auto"&&!consent){
-  alert("Auto Pay के लिए पहले अलग अनुमति दें।");
+ if(selectedPlan==="free"){
+  alert("Free Beta चुना गया है। कोई भुगतान नहीं होगा।");
+  window.location.href="index.html";
   return;
  }
-
- alert("अभी Payment Gateway और सुरक्षित Backend कनेक्ट नहीं हैं। कोई भुगतान नहीं लिया जाएगा।");
+ alert("Paid Plans अभी विकासाधीन हैं। Payment Gateway जुड़ने तक कोई पैसा नहीं लिया जाएगा।");
 }
 
+document.getElementById("duration").addEventListener("change",updatePrices);
 updatePrices();
 </script>
 </body>
