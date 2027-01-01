@@ -444,6 +444,7 @@ renderAll();
 const upgradeBox = document.createElement("div");
 upgradeBox.className = "options";
 
+
 [
   ["🖼️", "Image बनाओ"],
   ["🎬", "Video बनाओ"],
@@ -452,9 +453,83 @@ upgradeBox.className = "options";
   const btn = document.createElement("button");
   btn.className = "option";
   btn.innerHTML = item[0] + " " + item[1];
-  btn.onclick = () => {
-    window.location.href = "plans.html";
+
+  btn.onclick = async () => {
+    if (item[1] !== "Image बनाओ") {
+      window.location.href = "plans.html";
+      return;
+    }
+
+    const prompt = window.prompt("आप कैसी Image बनाना चाहते हैं?");
+    if (!prompt || !prompt.trim()) return;
+
+    btn.disabled = true;
+    btn.textContent = "Image बन रही है...";
+
+    try {
+      const response = await fetch(
+        "/.netlify/functions/generate-image",
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ prompt: prompt.trim() })
+        }
+      );
+
+      const job = await response.json();
+
+      if (!response.ok || !job.id) {
+        throw new Error(job.error || "Image request failed");
+      }
+
+      let result = null;
+
+      for (let i = 0; i < 60; i++) {
+        await new Promise(resolve => setTimeout(resolve, 5000));
+
+        const checkResponse = await fetch(
+          "/.netlify/functions/check-image",
+          {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ id: job.id })
+          }
+        );
+
+        result = await checkResponse.json();
+
+        if (!checkResponse.ok) {
+          throw new Error(result.error || "Image check failed");
+        }
+
+        if (result.done && result.image) break;
+      }
+
+      if (!result || !result.done || !result.image) {
+        throw new Error("Image is taking too long. Please try again.");
+      }
+
+      const image = document.createElement("img");
+      image.src = result.image.startsWith("data:")
+        ? result.image
+        : "data:image/webp;base64," + result.image;
+
+      image.alt = prompt;
+      image.style.maxWidth = "100%";
+      image.style.borderRadius = "12px";
+      image.style.margin = "12px 0";
+
+      messagesBox.appendChild(image);
+      messagesBox.scrollTop = messagesBox.scrollHeight;
+
+    } catch (error) {
+      alert(error.message);
+    } finally {
+      btn.disabled = false;
+      btn.innerHTML = item[0] + " " + item[1];
+    }
   };
+
   upgradeBox.appendChild(btn);
 });
 
